@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OS Visualizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h2>◈ OS Visualizer</h2>
+    <span>CPU Scheduling Lab</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p>OPERATING SYSTEMS · INTERACTIVE LEARNING</p>
+      <h1>Round Robin <span>Visualizer</span></h1>
+      <p>Watch process scheduling happen over time.</p>
+    </section>
+
+    <section class="panel">
+      <h2>1. Configure processes</h2>
+      <div class="controls">
+        <label>Assignment
+          <select id="preset">
+            <option value="1">Activity 1 — Municipal services</option>
+            <option value="2">Activity 2 — Emergency response</option>
+          </select>
+        </label>
+        <label>Time quantum (ms)
+          <input id="quantum" type="number" min="1" value="2">
+        </label>
+        <label>Context-switch overhead (ms)
+          <input id="overhead" type="number" min="0" value="0">
+        </label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Process</th><th>Arrival (ms)</th><th>Burst (ms)</th></tr></thead>
+          <tbody id="processInputs"></tbody>
+        </table>
+      </div>
+      <button id="run">Run simulation</button>
+      <button id="play">▶ Play</button>
+      <button id="pause" class="secondary">Ⅱ Pause</button>
+      <button id="step" class="secondary">Step +1 ms</button>
+      <button id="reset" class="secondary">Reset</button>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><span>Current time</span><strong id="time">0 ms</strong></div>
+      <div class="stat"><span>CPU state</span><strong id="state">Idle</strong></div>
+      <div class="stat"><span>Completed</span><strong id="completed">0 / 4</strong></div>
+    </section>
+
+    <section class="panel">
+      <h2>2. Live CPU activity</h2>
+      <h3 id="activity">Ready to start</h3>
+      <p id="detail">Press Run simulation or Step.</p>
+      <div class="progress"><div id="progress"></div></div>
+      <p id="progressText">0%</p>
+    </section>
+
+    <section class="panel">
+      <h2>3. Gantt chart</h2>
+      <p class="hint">Each block shows a CPU interval. Hover over a block for details.</p>
+      <div id="gantt" class="gantt"><p>Run the simulation to create the timeline.</p></div>
+      <div class="legend">
+        <span>🟦 Process</span><span>🟧 Context switch</span><span>⬜ CPU idle</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>4. Ready queue</h2>
+      <div id="queue" class="queue">Queue is empty</div>
+      <p class="hint">Processes wait here until the CPU can execute them.</p>
+    </section>
+
+    <section class="panel">
+      <h2>5. Performance metrics</h2>
+      <div class="stats metrics">
+        <div class="stat"><span>Average turnaround</span><strong id="avgTat">—</strong></div>
+        <div class="stat"><span>Average waiting</span><strong id="avgWait">—</strong></div>
+        <div class="stat"><span>Average response</span><strong id="avgResponse">—</strong></div>
+        <div class="stat"><span>Context switches</span><strong id="switches">—</strong></div>
+        <div class="stat"><span>Switch overhead</span><strong id="switchTime">—</strong></div>
+        <div class="stat"><span>CPU efficiency</span><strong id="efficiency">—</strong></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Process</th><th>Arrival</th><th>Burst</th><th>First start</th><th>Completion</th><th>Turnaround</th><th>Waiting</th><th>Response</th></tr>
+          </thead>
+          <tbody id="results"><tr><td colspan="8">Run the simulation first.</td></tr></tbody>
+        </table>
+      </div>
+      <button id="csv" class="secondary">Download results as CSV</button>
+    </section>
+
+    <section class="panel">
+      <h2>6. Compare time quanta</h2>
+      <p class="hint">Compare quantum 2 ms, 3 ms and 4 ms using the current process data.</p>
+      <button id="compare">Compare results</button>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Quantum</th><th>Avg. turnaround</th><th>Avg. waiting</th><th>Avg. response</th><th>Switches</th><th>Overhead</th><th>Efficiency</th></tr></thead>
+          <tbody id="comparison"><tr><td colspan="7">Click Compare results.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>How Round Robin works</h2>
+      <p>Every ready process gets up to a fixed amount of CPU time called a time quantum. If the process is unfinished, it returns to the back of the ready queue. The simulator helps you explore fairness, waiting time, responsiveness and context-switch overhead.</p>
+    </section>
+  </main>
+  <footer>OS Visualizer · Student project built with HTML, CSS and JavaScript</footer>
+  <script src="script.js"></script>
+</body>
+</html>
